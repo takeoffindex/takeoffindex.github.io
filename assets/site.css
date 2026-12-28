@@ -32,7 +32,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 /* header */
 .top{border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/1 var(--text)}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/1 var(--text)}
 .brand svg{width:26px;height:26px;flex:none}
 .nav{display:flex;gap:28px;font-size:15px}
 .nav a{text-decoration:none;color:var(--muted)}
@@ -91,4 +91,7 @@ footer a{color:var(--muted)}
   .hero{padding:64px 0 48px}
   section.block{padding:56px 0}
   .nav{gap:18px}
+}
+@media (max-width:640px){
+  .nav a.wide{display:none}
 }
