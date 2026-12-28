@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takeoff Index: how fast is AI taking off?</title>
+<meta name="description" content="An open-method index of how fast AI is taking off, measured against the pace of 2025. Every forecast scored in public.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:title" content="Takeoff Index">
+<meta property="og:description" content="An open-method index of how fast AI is taking off. Every forecast scored in public.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/mark.svg" width="26" height="26" alt="">Takeoff Index</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#method">Method</a>
+      <a href="#forecasts">Forecasts</a>
+      <a href="#line">Superintelligence line</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>How fast is AI taking off?</h1>
+      <p>One number a week: the pace of AI progress against the pace of 2025. Open formula, open data, and every forecast we make scored in public.</p>
+      <div class="status"><b>Status</b> The first weekly reading is published after an independent review of the method.</div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap grid">
+      <h2>What we publish</h2>
+      <div>
+        <div class="body"><p class="lede">Three things, each checkable by anyone with the same files.</p></div>
+        <div class="parts">
+          <div class="part">
+            <h3>The index</h3>
+            <p>Every Monday. 100 is the pace of 2025. Above 100, progress is speeding up; below, slowing down. No ceiling.</p>
+          </div>
+          <div class="part">
+            <h3>Forecasts</h3>
+            <p>Each one has a probability, a date and a named source that settles it. Every Friday we publish our score.</p>
+          </div>
+          <div class="part">
+            <h3>The line</h3>
+            <p>Four measurable conditions for superintelligence, and how far each one is from its threshold.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="wrap grid">
+      <h2>Method</h2>
+      <div class="body">
+        <p class="lede">For each series we compare its speed over the last six months, annualised, with its speed in calendar 2025. That ratio is the series pace. The index is the weighted geometric mean of the paces, times 100.</p>
+        <div class="formula">pace<sub>i</sub> = speed<sub>i</sub>(last 6 months, annualised) / speed<sub>i</sub>(2025)<br>index = 100 × &prod; pace<sub>i</sub><sup>w<sub>i</sub></sup></div>
+        <div class="table-scroll">
+        <table class="table">
+          <thead><tr><th>Component</th><th>Series and source</th><th>Speed measured as</th><th class="num">Weight</th></tr></thead>
+          <tbody>
+            <tr><td>Capabilities</td><td>Best Epoch Capabilities Index score among publicly available models (Epoch AI, CC BY 4.0)</td><td>Points gained</td><td class="num">40</td></tr>
+            <tr><td>Autonomy</td><td>METR 50% task time horizon, quarterly reports</td><td>Doublings per year</td><td class="num">20</td></tr>
+            <tr><td>Compute</td><td>AI chip shipments in H100 equivalents (Epoch AI, CC BY 4.0)</td><td>Volume shipped</td><td class="num">20</td></tr>
+            <tr><td>Money</td><td>Annualised revenue of OpenAI and Anthropic (Epoch AI, CC BY 4.0)</td><td>Doublings per year</td><td class="num">20</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="small" style="margin-top:12px">Watched, weight 0 until a reliable series exists: automation of AI research, and hiring at frontier labs.</p>
+        <p style="margin-top:28px">Rules that keep the number honest:</p>
+        <ol class="rules">
+          <li>Weights are our choice, not a measurement. The equal-weight result is always published next to the main one, so you can see whether the weights change the conclusion.</li>
+          <li>Only models anyone can use count. Models marked limited access or unreleased are shown in a second line, not in the headline number.</li>
+          <li>Every reading comes with its components, and with a snapshot of the source files used.</li>
+          <li>Formula, weights and code live in a public repository. A change of method is a new version with a date; past values are never silently recalculated.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="forecasts">
+    <div class="wrap grid">
+      <h2>Forecasts</h2>
+      <div class="body">
+        <p class="lede">A forecast is a yes-or-no outcome with a date, a probability between 1% and 99%, and a source named in advance that will settle it.</p>
+        <ol class="rules">
+          <li>Written to the public ledger before it is posted. The commit time proves the date.</li>
+          <li>Settled by a reviewer who did not make the forecast.</li>
+          <li>Scored with the Brier score: the mean squared gap between probability and outcome. Lower is better; always answering 50% scores 0.25.</li>
+          <li>Every Friday: number of settled forecasts, our Brier score, the 0.25 baseline, and the market's score where a market exists on the same question. From 30 settled forecasts, a calibration curve.</li>
+        </ol>
+        <p class="small" style="margin-top:20px">The ledger opens with the first forecast.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="line">
+    <div class="wrap grid">
+      <h2>Superintelligence line</h2>
+      <div class="body">
+        <p class="lede">There is no agreed measurable definition of superintelligence. Instead we name four conditions that outsiders can check, and call the line crossed when any three are met.</p>
+        <div class="table-scroll">
+        <table class="table">
+          <thead><tr><th>Condition</th><th>Threshold (draft)</th><th>Latest</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>Autonomy</td><td>An independent evaluator reports a task horizon of one work year (2,000 hours)</td><td>Doubling every 110 days</td><td>METR, 20 Nov 2026</td></tr>
+            <tr><td>Remote work</td><td>Remote Labor Index at 90% or more</td><td class="num">41.25%</td><td>Epoch AI, best model, checked 28 Dec 2026</td></tr>
+            <tr><td>Research speed-up</td><td>An independent measurement of 10x faster AI research</td><td>About 2x at one lab (1.9x, range 1.5x to 2.8x)</td><td>METR, 5 Nov 2026</td></tr>
+            <tr><td>Economy</td><td>Leading labs' combined annualised revenue of $1 trillion</td><td class="num">$131 billion</td><td>Epoch AI: OpenAI $50B, Anthropic $81B</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="small" style="margin-top:12px">Thresholds are frozen after the method review and never moved after the fact. Conditions met today: 0 of 4.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="corrections">
+    <div class="wrap grid">
+      <h2>Sourcing and corrections</h2>
+      <div class="body">
+        <ol class="rules">
+          <li>A fact is posted only after a reviewer has opened the primary source and found the number or the quote in it.</li>
+          <li>When the primary source is closed, we need two independent outlets and say so: "according to A and B".</li>
+          <li>No rumours, no unconfirmed leaks. We would rather be second and right.</li>
+          <li>A mistake is corrected within 24 hours of being found, in a reply to the original post starting with "Correction", and listed here. Posts with errors are not deleted.</li>
+        </ol>
+        <p class="small" style="margin-top:20px">Corrections so far: none.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Takeoff Index. Data: Epoch AI (CC BY 4.0) and METR reports.</span>
+    <span><a href="/about.html">About</a> &middot; <a href="https://github.com/takeoffindex">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
