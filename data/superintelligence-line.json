@@ -14,6 +14,8 @@
       "value": "27",
       "unit": "hours, 50% task time horizon, verifiable tasks",
       "as_of": "2026-11-20",
+      "as_of_basis": "report publication date",
+      "checked": "2026-12-29",
       "source": "METR, Q4 2026 capability update",
       "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
       "source_terms": "METR report, cited with attribution"
@@ -24,7 +26,9 @@
       "latest": "41.25%",
       "value": "41.25",
       "unit": "percent, best model in the Remote Labor Index data",
-      "as_of": "2026-12-28",
+      "as_of": "2026-11-09",
+      "as_of_basis": "release date of the best-scoring model in the source file",
+      "checked": "2026-12-29",
       "source": "Epoch AI, Remote Labor Index (benchmark data, rli_external.csv)",
       "source_url": "https://epoch.ai/data/benchmark_data.zip",
       "source_terms": "Epoch AI, CC BY 4.0"
@@ -34,8 +38,10 @@
       "threshold": "An independent measurement of 10x faster AI research",
       "latest": "About 2x at one lab (1.9x, range 1.5x to 2.8x)",
       "value": "1.9",
-      "unit": "times faster AI research, one lab",
+      "unit": "times the pre-October 2025 growth rate of Anthropic's capability index (AECI), one lab",
       "as_of": "2026-11-05",
+      "as_of_basis": "report publication date",
+      "checked": "2026-12-29",
       "source": "METR, AI R&D acceleration assessment",
       "source_url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
       "source_terms": "METR report, cited with attribution"
@@ -46,7 +52,9 @@
       "latest": "$131 billion",
       "value": "131",
       "unit": "billion USD, annualised revenue of OpenAI ($50B) and Anthropic ($81B)",
-      "as_of": "2026-12-28",
+      "as_of": "2026-10-31/2026-11-30",
+      "as_of_basis": "latest figure of each company: Anthropic 2026-10-31 (company disclosure), OpenAI 2026-11-30 (media report)",
+      "checked": "2026-12-29",
       "source": "Epoch AI, AI companies data (ai_companies_revenue_reports.csv)",
       "source_url": "https://epoch.ai/data/ai_companies.zip",
       "source_terms": "Epoch AI, CC BY 4.0"
