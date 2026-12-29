@@ -4,6 +4,8 @@
   "date_modified": "2026-12-29",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for the compilation and thresholds; each row keeps the terms of its source (source_terms).",
   "rule": "The line counts as crossed when any three of the four conditions are met. Thresholds are drafts, frozen after the method review.",
+  "thresholds_version": "draft 2, 2026-12-29",
+  "changes": "https://takeoffindex.github.io/method/#changes",
   "conditions_met": 0,
   "conditions_total": 4,
   "rows": [
@@ -35,8 +37,9 @@
     },
     {
       "condition": "Research speed-up",
-      "threshold": "An independent measurement of 10x faster AI research",
-      "latest": "About 2x at one lab (1.9x, range 1.5x to 2.8x)",
+      "threshold": "An independent evaluator measures a lab's capability progress running at 10x its pace before AI sped up its research",
+      "latest": "1.9x (range 1.5x to 2.8x) at one lab: capability growth since Oct 2025 against the earlier pace",
+      "note": "One lab only. METR gives its overall estimate, about twice the earlier pace, with high uncertainty: 1.3x to 3x would not surprise them.",
       "value": 1.9,
       "unit": "times the pre-October 2025 growth rate of Anthropic's capability index (AECI), one lab",
       "as_of": "2026-11-05",
