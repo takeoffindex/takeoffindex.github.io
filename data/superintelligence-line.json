@@ -1,0 +1,55 @@
+{
+  "name": "Takeoff Index: Superintelligence line readings",
+  "url": "https://takeoffindex.github.io/data/",
+  "date_modified": "2026-12-29",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for the compilation and thresholds; each row keeps the terms of its source (source_terms).",
+  "rule": "The line counts as crossed when any three of the four conditions are met. Thresholds are drafts, frozen after the method review.",
+  "conditions_met": 0,
+  "conditions_total": 4,
+  "rows": [
+    {
+      "condition": "Autonomy",
+      "threshold": "An independent evaluator reports a task horizon of one work year (2,000 hours)",
+      "latest": "Up to 27 hours (verifiable tasks); doubling every 110 days (all tasks)",
+      "value": "27",
+      "unit": "hours, 50% task time horizon, verifiable tasks",
+      "as_of": "2026-11-20",
+      "source": "METR, Q4 2026 capability update",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "source_terms": "METR report, cited with attribution"
+    },
+    {
+      "condition": "Remote work",
+      "threshold": "Remote Labor Index at 90% or more",
+      "latest": "41.25%",
+      "value": "41.25",
+      "unit": "percent, best model in the Remote Labor Index data",
+      "as_of": "2026-12-28",
+      "source": "Epoch AI, Remote Labor Index (benchmark data, rli_external.csv)",
+      "source_url": "https://epoch.ai/data/benchmark_data.zip",
+      "source_terms": "Epoch AI, CC BY 4.0"
+    },
+    {
+      "condition": "Research speed-up",
+      "threshold": "An independent measurement of 10x faster AI research",
+      "latest": "About 2x at one lab (1.9x, range 1.5x to 2.8x)",
+      "value": "1.9",
+      "unit": "times faster AI research, one lab",
+      "as_of": "2026-11-05",
+      "source": "METR, AI R&D acceleration assessment",
+      "source_url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+      "source_terms": "METR report, cited with attribution"
+    },
+    {
+      "condition": "Economy",
+      "threshold": "Leading labs' combined annualised revenue of $1 trillion",
+      "latest": "$131 billion",
+      "value": "131",
+      "unit": "billion USD, annualised revenue of OpenAI ($50B) and Anthropic ($81B)",
+      "as_of": "2026-12-28",
+      "source": "Epoch AI, AI companies data (ai_companies_revenue_reports.csv)",
+      "source_url": "https://epoch.ai/data/ai_companies.zip",
+      "source_terms": "Epoch AI, CC BY 4.0"
+    }
+  ]
+}
