@@ -62,7 +62,7 @@
     <a class="brand" href="/"><img src="/assets/mark.svg" width="26" height="26" alt="">Takeoff Index</a>
     <nav class="nav" aria-label="Main">
       <a href="/method/">Method</a>
-      <a class="wide" href="/#forecasts">Forecasts</a>
+      <a class="wide" href="/method/#forecasts">Forecasts</a>
       <a class="wide" href="/#line">Superintelligence line</a>
       <a href="/data/">Data</a>
       <a href="/about.html">About</a>
@@ -108,25 +108,7 @@
       <div class="body">
         <p class="lede">For each series we take the latest six months of its data and fit a straight line through it in the units below, one point per day (per quarter for chips). The slope, per year, is the series speed. We measure calendar 2025 the same way. The ratio of the two speeds is the series pace. The index is the weighted geometric mean of the paces, times 100.</p>
         <div class="formula">pace<sub>i</sub> = speed<sub>i</sub>(latest 6 months of data) / speed<sub>i</sub>(2025)<br>index = 100 × &prod; pace<sub>i</sub><sup>w<sub>i</sub></sup></div>
-        <div class="table-scroll">
-        <table class="table">
-          <thead><tr><th>Component</th><th>Series and source</th><th>Speed measured as</th><th class="num">Weight</th></tr></thead>
-          <tbody>
-            <tr><td>Capabilities</td><td>Best Epoch Capabilities Index score among publicly available models (Epoch AI, CC BY 4.0)</td><td>Points per year</td><td class="num">40</td></tr>
-            <tr><td>Autonomy</td><td>METR 50% task time horizon, quarterly reports</td><td>Doublings per year</td><td class="num">20</td></tr>
-            <tr><td>Compute</td><td>Installed base of AI chips from all makers in Epoch's data, in H100 equivalents (Epoch AI, CC BY 4.0)</td><td>Doublings per year</td><td class="num">20</td></tr>
-            <tr><td>Money</td><td>Annualised revenue of OpenAI and Anthropic (Epoch AI, CC BY 4.0)</td><td>Doublings per year</td><td class="num">20</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <p class="small" style="margin-top:12px">Watched, weight 0 until a reliable series exists: automation of AI research, and hiring at frontier labs.</p>
-        <p style="margin-top:28px">Rules that keep the number honest:</p>
-        <ol class="rules">
-          <li>Weights are our choice, not a measurement. The equal-weight result is always published next to the main one, so you can see whether the weights change the conclusion.</li>
-          <li>Only models anyone can use count. Models marked limited access or unreleased are shown in a second line, not in the headline number.</li>
-          <li>Every reading comes with its components, and with a snapshot of the source files used.</li>
-          <li>Formula, weights and code are published in a public repository with the first reading. A change of method is a new version with a date; past values are never silently recalculated.</li>
-        </ol>
+        <p><a href="/method/#method">Series, sources, weights and the rules that keep the number honest</a></p>
       </div>
     </div>
   </section>
@@ -136,13 +118,7 @@
       <h2>Forecasts</h2>
       <div class="body">
         <p class="lede">A forecast is a yes-or-no outcome with a date, a probability between 1% and 99%, and a source named in advance that will settle it.</p>
-        <ol class="rules">
-          <li>Written to the public ledger before it is posted. The commit time proves the date.</li>
-          <li>Settled by a reviewer who did not make the forecast.</li>
-          <li>Scored with the Brier score: the mean squared gap between probability and outcome. Lower is better; always answering 50% scores 0.25.</li>
-          <li>Every Friday: number of settled forecasts, our Brier score, the 0.25 baseline, and the market's score where a market exists on the same question. From 30 settled forecasts, a calibration curve.</li>
-        </ol>
-        <p class="small" style="margin-top:20px">The ledger opens with the first forecast.</p>
+        <p><a href="/method/#forecasts">How forecasts are written, settled and scored</a></p>
       </div>
     </div>
   </section>
@@ -153,13 +129,13 @@
       <div class="body">
         <p class="lede">There is no agreed measurable definition of superintelligence. Instead we name four conditions that outsiders can check, and call the line crossed when any three are met.</p>
         <div class="table-scroll">
-        <table class="table">
+        <table class="table stack">
           <thead><tr><th>Condition</th><th>Threshold (draft)</th><th>Latest</th><th>Source</th></tr></thead>
           <tbody>
-            <tr><td>Autonomy</td><td>An independent evaluator reports a task horizon of one work year (2,000 hours)</td><td>Up to 27 hours (verifiable tasks); doubling every 110 days (all tasks)</td><td>METR, 20 Nov 2026</td></tr>
-            <tr><td>Remote work</td><td>Remote Labor Index at 90% or more</td><td class="num">41.25%</td><td>Epoch AI, best model, checked 28 Dec 2026</td></tr>
-            <tr><td>Research speed-up</td><td>An independent measurement of 10x faster AI research</td><td>About 2x at one lab (1.9x, range 1.5x to 2.8x)</td><td>METR, 5 Nov 2026</td></tr>
-            <tr><td>Economy</td><td>Leading labs' combined annualised revenue of $1 trillion</td><td class="num">$131 billion</td><td>Epoch AI: OpenAI $50B, Anthropic $81B</td></tr>
+            <tr><td data-label="Condition">Autonomy</td><td data-label="Threshold (draft)">An independent evaluator reports a task horizon of one work year (2,000 hours)</td><td data-label="Latest">Up to 27 hours (verifiable tasks); doubling every 110 days (all tasks)</td><td data-label="Source">METR, 20 Nov 2026</td></tr>
+            <tr><td data-label="Condition">Remote work</td><td data-label="Threshold (draft)">Remote Labor Index at 90% or more</td><td data-label="Latest" class="num">41.25%</td><td data-label="Source">Epoch AI, best model, checked 28 Dec 2026</td></tr>
+            <tr><td data-label="Condition">Research speed-up</td><td data-label="Threshold (draft)">An independent measurement of 10x faster AI research</td><td data-label="Latest">About 2x at one lab (1.9x, range 1.5x to 2.8x)</td><td data-label="Source">METR, 5 Nov 2026</td></tr>
+            <tr><td data-label="Condition">Economy</td><td data-label="Threshold (draft)">Leading labs' combined annualised revenue of $1 trillion</td><td data-label="Latest" class="num">$131 billion</td><td data-label="Source">Epoch AI: OpenAI $50B, Anthropic $81B</td></tr>
           </tbody>
         </table>
         </div>
@@ -168,20 +144,6 @@
     </div>
   </section>
 
-  <section class="block" id="corrections">
-    <div class="wrap grid">
-      <h2>Sourcing and corrections</h2>
-      <div class="body">
-        <ol class="rules">
-          <li>A fact is posted only after a reviewer has opened the primary source and found the number or the quote in it.</li>
-          <li>When the primary source is closed, we need two independent outlets and say so: "according to A and B".</li>
-          <li>No rumours, no unconfirmed leaks. We would rather be second and right.</li>
-          <li>A mistake is corrected within 24 hours of being found, in a reply to the original post starting with "Correction", and listed here. Posts with errors are not deleted.</li>
-        </ol>
-        <p class="small" style="margin-top:20px">Corrections so far: none.</p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>

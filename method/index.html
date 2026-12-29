@@ -62,7 +62,7 @@
     <a class="brand" href="/"><img src="/assets/mark.svg" width="26" height="26" alt="">Takeoff Index</a>
     <nav class="nav" aria-label="Main">
       <a href="/method/" aria-current="page">Method</a>
-      <a class="wide" href="/#forecasts">Forecasts</a>
+      <a class="wide" href="/method/#forecasts">Forecasts</a>
       <a class="wide" href="/#line">Superintelligence line</a>
       <a href="/data/">Data</a>
       <a href="/about.html">About</a>
@@ -85,13 +85,13 @@
         <p class="lede">For each series we take the latest six months of its data and fit a straight line through it in the units below, one point per day (per quarter for chips). The slope, per year, is the series speed. We measure calendar 2025 the same way. The ratio of the two speeds is the series pace. The index is the weighted geometric mean of the paces, times 100.</p>
         <div class="formula">pace<sub>i</sub> = speed<sub>i</sub>(latest 6 months of data) / speed<sub>i</sub>(2025)<br>index = 100 × &prod; pace<sub>i</sub><sup>w<sub>i</sub></sup></div>
         <div class="table-scroll">
-        <table class="table">
+        <table class="table stack">
           <thead><tr><th>Component</th><th>Series and source</th><th>Speed measured as</th><th class="num">Weight</th></tr></thead>
           <tbody>
-            <tr><td>Capabilities</td><td>Best Epoch Capabilities Index score among publicly available models (Epoch AI, CC BY 4.0)</td><td>Points per year</td><td class="num">40</td></tr>
-            <tr><td>Autonomy</td><td>METR 50% task time horizon, quarterly reports</td><td>Doublings per year</td><td class="num">20</td></tr>
-            <tr><td>Compute</td><td>Installed base of AI chips from all makers in Epoch's data, in H100 equivalents (Epoch AI, CC BY 4.0)</td><td>Doublings per year</td><td class="num">20</td></tr>
-            <tr><td>Money</td><td>Annualised revenue of OpenAI and Anthropic (Epoch AI, CC BY 4.0)</td><td>Doublings per year</td><td class="num">20</td></tr>
+            <tr><td data-label="Component">Capabilities</td><td data-label="Series and source">Best Epoch Capabilities Index score among publicly available models (Epoch AI, CC BY 4.0)</td><td data-label="Speed measured as">Points per year</td><td data-label="Weight" class="num">40</td></tr>
+            <tr><td data-label="Component">Autonomy</td><td data-label="Series and source">METR 50% task time horizon, quarterly reports</td><td data-label="Speed measured as">Doublings per year</td><td data-label="Weight" class="num">20</td></tr>
+            <tr><td data-label="Component">Compute</td><td data-label="Series and source">Installed base of AI chips from all makers in Epoch's data, in H100 equivalents (Epoch AI, CC BY 4.0)</td><td data-label="Speed measured as">Doublings per year</td><td data-label="Weight" class="num">20</td></tr>
+            <tr><td data-label="Component">Money</td><td data-label="Series and source">Annualised revenue of OpenAI and Anthropic (Epoch AI, CC BY 4.0)</td><td data-label="Speed measured as">Doublings per year</td><td data-label="Weight" class="num">20</td></tr>
           </tbody>
         </table>
         </div>
