@@ -93,13 +93,13 @@ def press_svg(data, items):
     body = bars(items, 72, 262, 1056, 78, 430, ("#14130f", "#6f6a60", "#ebe8e1", "#ff4a1c"), font, 24)
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" '
-        f'aria-labelledby="t d"><title id="t">Superintelligence line: {met} of {total} conditions met, as of {when}</title>'
+        f'aria-labelledby="t d"><title id="t">Superintelligence line: {met} of {total} conditions met, data checked {when}</title>'
         f'<desc id="d">Latest reading of each condition against its threshold. Bar length is the latest reading divided by the threshold, linear scale. Data: Takeoff Index, CC BY 4.0.</desc>'
         '<rect width="1200" height="630" fill="#fbfaf7"/>'
         f'<text x="72" y="96" font-family="{font}" font-size="24" fill="#6f6a60">Takeoff Index · Superintelligence line</text>'
         f'<text x="72" y="196" font-family="{display}" font-size="112" font-weight="700" fill="#14130f">{met} of {total}</text>'
         f'<text x="400" y="160" font-family="{font}" font-size="30" font-weight="600" fill="#14130f">conditions met</text>'
-        f'<text x="400" y="198" font-family="{font}" font-size="24" fill="#6f6a60">as of {when}; the line is crossed at 3 of 4</text>'
+        f'<text x="400" y="198" font-family="{font}" font-size="24" fill="#6f6a60">checked {when}; the line is crossed at 3 of 4</text>'
         f"{body}"
         f'<text x="72" y="594" font-family="{font}" font-size="18" fill="#6f6a60">Bar: latest reading divided by threshold, linear. takeoffindex.github.io/data · CC BY 4.0</text>'
         "</svg>\n"
@@ -119,7 +119,7 @@ def page_chart(data, items):
         for it in items
     )
     return (
-        f'<ul class="bars" aria-label="{met} of {total} conditions met, as of {when}: latest reading of each condition against its threshold">'
+        f'<ul class="bars" aria-label="{met} of {total} conditions met, data checked {when}: latest reading of each condition against its threshold">'
         f"{rows_html}</ul>"
     )
 
@@ -131,7 +131,7 @@ def main():
     # The headline and the citation on the page are written out in HTML; they must say what the data says.
     met, total = data["conditions_met"], data["conditions_total"]
     when = long_date(data["date_modified"])
-    for words in (f"<b>{met} of {total}</b>", f"as of {when};", f"data as of {when}."):
+    for words in (f"<b>{met} of {total}</b>", f"checked {when};", f"data checked {when}."):
         if words not in html:
             raise SystemExit(f"press/index.html does not say {words!r}; update it to match {DATA.name}")
     new, n = re.subn(r"(<!-- chart:start -->).*?(<!-- chart:end -->)",
