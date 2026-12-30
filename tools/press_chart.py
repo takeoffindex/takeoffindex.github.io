@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
 """Build the press chart of the Superintelligence line from data/superintelligence-line.json.
 
-Writes press/takeoff-line.svg (1200x630, for download and reprint) and replaces the block between
+Writes press/takeoff-line.svg (1200x630, for download and reprint), renders it to press/takeoff-line.png
+(tools/press_png.cjs, site fonts) and stamps the PNG with the sha256 of that SVG, and replaces the block between
 <!-- chart:start --> and <!-- chart:end --> in press/index.html with the same chart drawn for the page.
+It stops with an error when the page says a different count or date anywhere (headline, meta description,
+og:image:alt, JSON-LD caption, citation) or when the PNG was not rendered from the current SVG.
 Every number on the chart comes from the JSON file: the latest value of each row, the threshold
 named in its threshold text, the count of conditions met and the date of the data set.
 
 Run from the repository root:  python3 tools/press_chart.py
+Check only, without rendering (fails if anything is stale):  python3 tools/press_chart.py --check
 """
+import argparse
+import hashlib
 import json
 import re
+import struct
+import subprocess
+import zlib
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -18,6 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "superintelligence-line.json"
 PAGE = ROOT / "press" / "index.html"
 SVG_OUT = ROOT / "press" / "takeoff-line.svg"
+PNG_OUT = ROOT / "press" / "takeoff-line.png"
+PNG_KEY = b"svg-sha256"
 
 # Threshold of each condition, as a number in the unit of the row's value, and the exact words of the
 # threshold text it is read from. The script stops if the threshold text no longer contains them.
@@ -124,22 +135,99 @@ def page_chart(data, items):
     )
 
 
-def main():
-    data, items = rows()
-    SVG_OUT.write_text(press_svg(data, items), encoding="utf-8")
-    html = PAGE.read_text(encoding="utf-8")
-    # The headline and the citation on the page are written out in HTML; they must say what the data says.
+def png_stamp(path, value):
+    """Add or replace a tEXt chunk PNG_KEY=value right before IEND."""
+    data = path.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", "not a PNG"
+    out, pos = [data[:8]], 8
+    while pos < len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        kind = data[pos + 4:pos + 8]
+        chunk = data[pos:pos + 12 + length]
+        pos += 12 + length
+        if kind == b"tEXt" and chunk[8:8 + length].split(b"\0", 1)[0] == PNG_KEY:
+            continue
+        if kind == b"IEND":
+            body = PNG_KEY + b"\0" + value.encode()
+            out.append(struct.pack(">I", len(body)) + b"tEXt" + body + struct.pack(">I", zlib.crc32(b"tEXt" + body)))
+        out.append(chunk)
+    path.write_bytes(b"".join(out))
+
+
+def png_stamped(path):
+    data = path.read_bytes() if path.exists() else b""
+    pos = 8
+    while pos < len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        if data[pos + 4:pos + 8] == b"tEXt":
+            key, _, val = data[pos + 8:pos + 8 + length].partition(b"\0")
+            if key == PNG_KEY:
+                return val.decode()
+        pos += 12 + length
+    return None
+
+
+def check_page(html, data):
+    """Every place on the page that states the count of conditions or the check date must match the data."""
     met, total = data["conditions_met"], data["conditions_total"]
     when = long_date(data["date_modified"])
-    for words in (f"<b>{met} of {total}</b>", f"checked {when};", f"data checked {when}."):
+    places = {
+        "headline": r"<b>(\d+) of (\d+)</b>",
+        "meta description": r'name="description" content="[^"]*?(\d+) of (\d+) Superintelligence line conditions met',
+        "og:image:alt": r'property="og:image:alt" content="Superintelligence line: (\d+) of (\d+) conditions met',
+        "JSON-LD caption": r'"caption": "Superintelligence line: (\d+) of (\d+) conditions met',
+    }
+    errors = []
+    for name, rx in places.items():
+        m = re.search(rx, html)
+        if not m:
+            errors.append(f"{name}: not found")
+        elif (int(m.group(1)), int(m.group(2))) != (met, total):
+            errors.append(f"{name} says {m.group(1)} of {m.group(2)}, data says {met} of {total}")
+    # any other "N of M" on the page is the rule of the line (crossed at 3 of 4) or the count itself
+    for m in re.finditer(r"(\d+)(?:\s|&nbsp;)of(?:\s|&nbsp;)(\d+)", html):
+        pair = (int(m.group(1)), int(m.group(2)))
+        if pair not in ((met, total), (3, 4)) and pair[1] == total:
+            errors.append(f"page says {m.group(0)!r}, data says {met} of {total}")
+    for words in (f"checked {when};", f"data checked {when}.", f"conditions met, data checked {when}\""):
         if words not in html:
-            raise SystemExit(f"press/index.html does not say {words!r}; update it to match {DATA.name}")
+            errors.append(f"date: page does not say {words!r}")
+    dates = set(re.findall(r"checked (\d{1,2} [A-Z][a-z]{2} \d{4})", html))
+    if dates - {when}:
+        errors.append(f"page has other check dates {sorted(dates - {when})}, data says {when}")
+    if errors:
+        raise SystemExit("press/index.html does not match " + DATA.name + ":\n  " + "\n  ".join(errors))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="verify only, write nothing, do not render")
+    a = ap.parse_args()
+    data, items = rows()
+    svg = press_svg(data, items)
+    html = PAGE.read_text(encoding="utf-8")
     new, n = re.subn(r"(<!-- chart:start -->).*?(<!-- chart:end -->)",
                      lambda m: m.group(1) + page_chart(data, items) + m.group(2), html, flags=re.S)
     if n != 1:
         raise SystemExit("press/index.html needs exactly one chart:start/chart:end block")
+    check_page(new, data)
+    sha = hashlib.sha256(svg.encode("utf-8")).hexdigest()
+    if a.check:
+        stale = [p.name for p, want in ((SVG_OUT, svg), (PAGE, new)) if p.read_text(encoding="utf-8") != want]
+        if png_stamped(PNG_OUT) != sha:
+            stale.append(PNG_OUT.name)
+        if stale:
+            raise SystemExit("stale, run python3 tools/press_chart.py: " + ", ".join(stale))
+        print("press files match the data")
+        return
+    SVG_OUT.write_text(svg, encoding="utf-8")
     PAGE.write_text(new, encoding="utf-8")
-    print(f"wrote {SVG_OUT.relative_to(ROOT)} and the chart in {PAGE.relative_to(ROOT)}")
+    if png_stamped(PNG_OUT) != sha:
+        subprocess.run(["node", str(ROOT / "tools" / "press_png.cjs"), str(SVG_OUT), str(PNG_OUT)], check=True)
+        png_stamp(PNG_OUT, sha)
+    if png_stamped(PNG_OUT) != sha:
+        raise SystemExit("press/takeoff-line.png was not rendered from the current SVG")
+    print(f"wrote {SVG_OUT.relative_to(ROOT)}, {PNG_OUT.relative_to(ROOT)} and the chart in {PAGE.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
