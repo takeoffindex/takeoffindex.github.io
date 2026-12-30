@@ -101,7 +101,7 @@ def press_svg(data, items):
         f'<text x="400" y="160" font-family="{font}" font-size="30" font-weight="600" fill="#14130f">conditions met</text>'
         f'<text x="400" y="198" font-family="{font}" font-size="24" fill="#6f6a60">as of {when}; the line is crossed at 3 of 4</text>'
         f"{body}"
-        f'<text x="72" y="594" font-family="{font}" font-size="18" fill="#6f6a60">Bar: latest reading ÷ threshold, linear. takeoffindex.github.io/data · CC BY 4.0</text>'
+        f'<text x="72" y="594" font-family="{font}" font-size="18" fill="#6f6a60">Bar: latest reading divided by threshold, linear. takeoffindex.github.io/data · CC BY 4.0</text>'
         "</svg>\n"
     )
 

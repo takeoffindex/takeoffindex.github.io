@@ -61,18 +61,22 @@
 .bar-head span{display:block;font-size:15px;color:var(--muted)}
 .bar-track{height:12px;border-radius:6px;background:var(--line-strong);overflow:hidden}
 .bar-track i{display:block;height:100%;min-width:4px;border-radius:6px;background:var(--accent)}
-.bar-limit{grid-column:2;text-align:right;font-size:14px;color:var(--muted);margin-top:-2px}
-.press-figure figcaption{margin-top:20px;font-size:14px;color:var(--muted)}
+.bar-limit{grid-column:2;text-align:right;font-size:15px;color:var(--muted);margin-top:-2px}
+.press-figure figcaption{margin-top:20px;font-size:15px;color:var(--muted)}
 .files{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
-.files li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.files li span{color:var(--muted);font-size:15px;text-align:right}
+.files li{border-bottom:1px solid var(--line)}
+.files a{display:flex;justify-content:space-between;gap:16px;padding:14px 8px;margin:0 -8px;border-radius:8px;text-decoration:none}
+.files a b{font-weight:500;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.files a:hover{background:var(--surface)}
+.files a:hover b{text-decoration-color:var(--accent)}
+.files a span{color:var(--muted);font-size:15px;text-align:right}
 .cite{font:15px/1.6 var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px;overflow-wrap:anywhere}
 @media (max-width:640px){
   .press-figure{padding:20px}
   .bar{grid-template-columns:minmax(0,1fr)}
   .bar-limit{grid-column:1}
-  .files li{flex-direction:column;gap:2px}
-  .files li span{text-align:left}
+  .files a{flex-direction:column;gap:2px}
+  .files a span{text-align:left}
 }
 </style>
 </head>
@@ -114,12 +118,12 @@
       <h2>Files</h2>
       <div class="body">
         <ul class="files">
-          <li><a href="/press/takeoff-line.png" download>Chart, PNG</a><span>1200 &times; 630, for articles and link previews</span></li>
-          <li><a href="/press/takeoff-line.svg" download>Chart, SVG</a><span>Vector, for print</span></li>
-          <li><a href="/data/superintelligence-line.csv">Data, CSV</a><span>Every number above, with its date and source</span></li>
-          <li><a href="/data/superintelligence-line.json">Data, JSON</a><span>The same, with the rule and the threshold version</span></li>
-          <li><a href="/assets/logo-512.png" download>Logo, PNG</a><span>512 &times; 512</span></li>
-          <li><a href="/assets/mark.svg" download>Mark, SVG</a><span>Vector</span></li>
+          <li><a href="/press/takeoff-line.png" download><b>Chart, PNG</b><span>1200 &times; 630, for articles and link previews</span></a></li>
+          <li><a href="/press/takeoff-line.svg" download><b>Chart, SVG</b><span>Vector, for print</span></a></li>
+          <li><a href="/data/superintelligence-line.csv"><b>Data, CSV</b><span>Every number above, with its date and source</span></a></li>
+          <li><a href="/data/superintelligence-line.json"><b>Data, JSON</b><span>The same, with the rule and the threshold version</span></a></li>
+          <li><a href="/assets/logo-512.png" download><b>Logo, PNG</b><span>512 &times; 512</span></a></li>
+          <li><a href="/assets/mark.svg" download><b>Mark, SVG</b><span>Vector</span></a></li>
         </ul>
       </div>
     </div>
